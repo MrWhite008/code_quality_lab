@@ -1,5 +1,3 @@
-import math
-import json
 
 
 def calc(a):
@@ -12,8 +10,7 @@ def calc(a):
 def mx(a):
     m = 0
     for x in a:
-        if x > m:
-            m = x
+        m = max(m, x)
     return m
 
 
@@ -22,4 +19,4 @@ def countpos(a):
     for x in a:
         if x >= 0:
             c = c + 1
-    return
+    return c
