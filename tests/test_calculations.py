@@ -1,4 +1,9 @@
 from calculations import calculate_average, find_max, count_positive
+import pytest
+
+def test_average_empty_list():
+    with pytest.raises(ValueError):
+        calculate_average([])
 
 def test_average_positive():
     assert calculate_average([10, 20, 30]) == 20
