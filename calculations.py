@@ -22,16 +22,15 @@ def count_positive(numbers):
     return count
 
 
-def analize(a):
-    if len(a) == 0:
-        return None
-    s = 0
-    mx = a[0]
-    mn = a[0]
-    for x in a:
-        s += x
-        if x > mx:
-            mx = x
-        if x < mn:
-            mn = x
-    return mn, mx, s / len(a)
+def analize_measurements(numbers):
+    if not numbers:
+        raise ValueError("Список пуст")
+    total = 0
+    maxi = numbers[0]
+    mini = numbers[0]
+    for number in numbers:
+        total += number
+        maxi = max(maxi, number)
+        mini = min(mini, number)
+    average = total / len(numbers)
+    return mini, maxi, average
